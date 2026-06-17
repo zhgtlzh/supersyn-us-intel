@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SUPER-SYN 超级元料 — TikTok Shop Opportunity Analysis | Pattern</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400;500;600;700;800&family=Inconsolata:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--brand-blue:#3A55FF;--bright-blue:#009BFF;--purple:#770BFF;--cyan:#0096FA;--light-cyan:#84C9F7;--dark:#090A0F;--dark2:#10121A;--light-bg:#EBF0F5;--muted:#C4D3E3;--white:#FFFFFF;--gradient:linear-gradient(90deg,#0096FA 0%,#770BFF 100%);--cta-gradient:linear-gradient(95deg,#009BFF 0%,#3A55FF 100%);--font:'Wix Madefor Display',Inter,system-ui,sans-serif;--mono:'Inconsolata',Consolas,monospace;--green:#22c55e;--red:#ef4444;--amber:#f59e0b;--tiktok:#00F2EA}
+body{font-family:var(--font);background:var(--dark);color:var(--white);line-height:1.6;overflow-x:hidden}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* NAV */
+nav{background:rgba(9,10,15,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06);position:sticky;top:0;z-index:100;padding:14px 0}
+nav .container{display:flex;align-items:center;justify-content:space-between}
+nav img{height:28px}
+.nav-tabs{display:flex;gap:4px}
+.nav-tabs button{background:none;border:none;color:var(--muted);font-family:var(--font);font-size:13px;font-weight:500;padding:8px 16px;border-radius:8px;cursor:pointer;transition:.2s}
+.nav-tabs button:hover{color:var(--white);background:rgba(255,255,255,.06)}
+.nav-tabs button.active{color:var(--white);background:var(--cta-gradient)}
+
+/* HERO */
+.hero{background:radial-gradient(ellipse at 30% 50%,rgba(58,85,255,.15) 0%,transparent 60%),radial-gradient(ellipse at 80% 20%,rgba(119,11,255,.1) 0%,transparent 50%),var(--dark);padding:80px 0 60px;border-bottom:1px solid rgba(255,255,255,.06)}
+.hero h1{font-size:clamp(28px,4vw,44px);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-bottom:12px}
+.hero h1 span{background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero .sub{color:var(--muted);font-size:16px;max-width:700px;margin-bottom:28px}
+.hero .meta{display:flex;gap:24px;flex-wrap:wrap;font-size:13px;color:var(--light-cyan)}
+.hero .meta span::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--brand-blue);margin-right:8px;vertical-align:middle}
+
+/* SECTIONS */
+.section{padding:48px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.section-title{font-size:22px;font-weight:700;margin-bottom:6px}
+.section-sub{color:var(--muted);font-size:14px;margin-bottom:28px}
+.accent-bar{width:48px;height:3px;background:var(--gradient);border-radius:2px;margin-bottom:16px}
+
+/* TAB PANELS */
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+
+/* CARDS */
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:32px}
+.kpi{background:var(--dark2);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:20px;position:relative;overflow:hidden}
+.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gradient)}
+.kpi .label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.kpi .val{font-size:28px;font-weight:800;font-family:var(--mono)}
+.kpi .note{font-size:11px;color:var(--muted);margin-top:4px}
+.kpi .val.up{color:var(--green)}.kpi .val.down{color:var(--red)}
+.kpi .val.tiktok{color:var(--tiktok)}
+
+/* GRID */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+@media(max-width:768px){.grid-2,.grid-3{grid-template-columns:1fr}}
+
+/* CHART CARD */
+.chart-card{background:var(--dark2);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:24px}
+.chart-card h3{font-size:15px;font-weight:600;margin-bottom:4px}
+.chart-card .chart-sub{font-size:12px;color:var(--muted);margin-bottom:16px}
+.chart-wrap{position:relative;height:280px}
+
+/* TABLE */
+.data-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:16px}
+.data-table th{text-align:left;padding:10px 12px;border-bottom:2px solid rgba(255,255,255,.1);color:var(--light-cyan);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.data-table td{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.04)}
+.data-table tr:hover{background:rgba(58,85,255,.06)}
+
+/* BADGES */
+.badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:600}
+.badge.green{background:rgba(34,197,94,.15);color:var(--green)}
+.badge.red{background:rgba(239,68,68,.15);color:var(--red)}
+.badge.blue{background:rgba(58,85,255,.15);color:var(--bright-blue)}
+.badge.purple{background:rgba(119,11,255,.15);color:#b47eff}
+.badge.tiktok{background:rgba(0,242,234,.1);color:var(--tiktok)}
+
+/* CALLOUT */
+.callout{background:linear-gradient(135deg,rgba(58,85,255,.08),rgba(119,11,255,.08));border:1px solid rgba(58,85,255,.2);border-radius:12px;padding:24px;margin:24px 0}
+.callout.tiktok{background:linear-gradient(135deg,rgba(0,242,234,.06),rgba(255,0,80,.06));border-color:rgba(0,242,234,.2)}
+.callout h4{font-size:16px;font-weight:700;margin-bottom:8px}
+.callout p{font-size:14px;color:var(--muted);line-height:1.7}
+
+/* OPPORTUNITY CARD */
+.opp-card{background:var(--dark2);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:24px;transition:.3s}
+.opp-card:hover{border-color:rgba(0,242,234,.3);transform:translateY(-2px)}
+.opp-card h4{font-size:15px;font-weight:700;margin-bottom:8px}
+.opp-card p{font-size:13px;color:var(--muted);line-height:1.6}
+.opp-card .metric{margin-top:12px;display:flex;gap:16px}
+.opp-card .metric span{font-size:12px;color:var(--light-cyan)}
+.opp-card .metric strong{font-family:var(--mono);font-size:16px;display:block}
+
+/* FOOTER */
+footer{padding:32px 0;text-align:center;font-size:12px;color:rgba(255,255,255,.3);border-top:1px solid rgba(255,255,255,.04)}
+footer a{color:var(--light-cyan);text-decoration:none}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--dark)}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:3px}
+
+/* PROGRESS BAR */
+.progress-row{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.progress-row .lbl{font-size:12px;width:120px;flex-shrink:0;color:var(--muted)}
+.progress-row .bar{flex:1;height:8px;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden}
+.progress-row .fill{height:100%;border-radius:4px;transition:.6s}
+.progress-row .pct{font-size:12px;font-family:var(--mono);width:48px;text-align:right;flex-shrink:0}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:28px;margin:20px 0}
+.timeline::before{content:'';position:absolute;left:8px;top:4px;bottom:4px;width:2px;background:var(--gradient)}
+.timeline-item{position:relative;margin-bottom:20px}
+.timeline-item::before{content:'';position:absolute;left:-24px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--brand-blue);border:2px solid var(--dark)}
+.timeline-item h5{font-size:14px;font-weight:600;margin-bottom:4px}
+.timeline-item p{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="container">
+<img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPCEtLSBHZW5lcmF0b3I6IEFkb2JlIElsbHVzdHJhdG9yIDI1LjIuMywgU1ZHIEV4cG9ydCBQbHVnLUluIC4gU1ZHIFZlcnNpb246IDYuMDAgQnVpbGQgMCkgIC0tPgo8c3ZnIHZlcnNpb249IjEuMSIgaWQ9IkxheWVyXzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4IgoJIHZpZXdCb3g9IjAgMCA2NzUgMTM1LjciIHN0eWxlPSJlbmFibGUtYmFja2dyb3VuZDpuZXcgMCAwIDY3NSAxMzUuNzsiIHhtbDpzcGFjZT0icHJlc2VydmUiPgo8c3R5bGUgdHlwZT0idGV4dC9jc3MiPgoJLnN0MHtmaWxsOiMwMDlCRkY7fQoJLnN0MXtmaWxsOiMyMzFGMjA7fQoJLnN0MntmaWxsOiNGRkZGRkY7fQoJLnN0M3tmaWxsOiNGMkYyRjI7fQo8L3N0eWxlPgo8Zz4KCTxnPgoJCTxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik04MS41NSwwLjk5TDAuOTksODEuNTVjLTEuMzIsMS4zMi0xLjMyLDMuNDcsMCw0LjhsMTkuODQsMTkuODRjMS4zMiwxLjMyLDMuNDcsMS4zMiw0LjgsMGw4MC41Ni04MC41NgoJCQljMS4zMi0xLjMyLDEuMzItMy40NywwLTQuOEw4Ni4zNSwwLjk5Qzg1LjAyLTAuMzMsODIuODgtMC4zMyw4MS41NSwwLjk5eiIvPgoJCTxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0xMTQuNzMsMzQuMTdMNjcuMzcsODEuNTRjLTEuMzIsMS4zMi0xLjMyLDMuNDcsMCw0LjhsMTkuODQsMTkuODRjMS4zMiwxLjMyLDMuNDcsMS4zMiw0LjgsMGw0Ny4zNi00Ny4zNgoJCQljMS4zMi0xLjMyLDEuMzItMy40NywwLTQuOGwtMTkuODQtMTkuODRDMTE4LjIsMzIuODUsMTE2LjA1LDMyLjg1LDExNC43MywzNC4xN3oiLz4KCTwvZz4KCTxwYXRoIGNsYXNzPSJzdDMiIGQ9Ik0yNTQuMzYsNjQuMjFjMCwyNC4zNS0xOC40Nyw0Mi45OC00MC42OSw0Mi45OGMtMTIuNzQsMC0yMi4zOS01LjIzLTI4LjYtMTMuNzN2NDAuMjVjMCwxLjEtMC44OSwyLTIsMmgtMTMuNjUKCQljLTEuMSwwLTItMC44OS0yLTJWMjUuMzVjMC0xLjEsMC44OS0yLDItMmgxMy42NWMxLjEsMCwyLDAuODksMiwydjkuNzdjNi4yMS04LjY2LDE1Ljg1LTEzLjg5LDI4LjYtMTMuODkKCQlDMjM1LjksMjEuMjMsMjU0LjM2LDQwLjAyLDI1NC4zNiw2NC4yMXogTTIzNi43MSw2NC4yMWMwLTE1LjItMTEuMTEtMjYuMTUtMjUuODItMjYuMTVjLTE0LjcxLDAtMjUuODIsMTAuOTUtMjUuODIsMjYuMTUKCQljMCwxNS4yLDExLjExLDI2LjE1LDI1LjgyLDI2LjE1QzIyNS42LDkwLjM1LDIzNi43MSw3OS40LDIzNi43MSw2NC4yMXoiLz4KCTxwYXRoIGNsYXNzPSJzdDMiIGQ9Ik0zNDcuODQsMjUuMzV2NzcuNzFjMCwxLjEtMC44OSwyLTIsMmgtMTMuNjVjLTEuMSwwLTItMC44OS0yLTJ2LTkuNzdjLTYuMjEsOC42Ni0xNS44NSwxMy44OS0yOC42LDEzLjg5CgkJYy0yMi4yMiwwLTQwLjY5LTE4Ljc5LTQwLjY5LTQyLjk4YzAtMjQuMzUsMTguNDYtNDIuOTgsNDAuNjktNDIuOThjMTIuNzQsMCwyMi4zOSw1LjIzLDI4LjYsMTMuNzN2LTkuNmMwLTEuMSwwLjg5LTIsMi0yaDEzLjY1CgkJQzM0Ni45NSwyMy4zNSwzNDcuODQsMjQuMjUsMzQ3Ljg0LDI1LjM1eiBNMzMwLjE5LDY0LjIxYzAtMTUuMi0xMS4xMS0yNi4xNS0yNS44Mi0yNi4xNXMtMjUuODIsMTAuOTUtMjUuODIsMjYuMTUKCQljMCwxNS4yLDExLjExLDI2LjE1LDI1LjgyLDI2LjE1UzMzMC4xOSw3OS40LDMzMC4xOSw2NC4yMXoiLz4KCTxwYXRoIGNsYXNzPSJzdDMiIGQ9Ik00OTMuODEsOTEuMDFjOS4wNCwwLDE1Ljk5LTMuNzUsMjAuMDktOC44MWMwLjYxLTAuNzUsMS42OS0wLjkxLDIuNTItMC40MmwxMS4xMiw2LjUKCQljMS4wMiwwLjU5LDEuMzMsMS45NSwwLjYyLDIuODljLTcuNTksMTAuMDQtMTkuMzcsMTYuMDMtMzQuNTEsMTYuMDNjLTI2Ljk2LDAtNDQuNDUtMTguNDYtNDQuNDUtNDIuOTgKCQljMC0yNC4xOCwxNy40OC00Mi45OCw0My4xNC00Mi45OGMyNC4zNSwwLDQxLjAyLDE5LjYxLDQxLjAyLDQzLjE0YzAsMi40NS0wLjMzLDUuMDctMC42NSw3LjM1aC02NS4wNAoJCUM0NzAuNDQsODQuNDcsNDgwLjc0LDkxLjAxLDQ5My44MSw5MS4wMXogTTUxNS41NCw1Ny4zNGMtMi40NS0xNC4wNS0xMi43NS0yMC4xLTIzLjM3LTIwLjFjLTEzLjI0LDAtMjIuMjIsNy44NC0yNC42NywyMC4xSDUxNS41NAoJCXoiLz4KCTxwYXRoIGNsYXNzPSJzdDMiIGQ9Ik02NzUsNTQuODl2NDguMTdjMCwxLjEtMC44OSwyLTIsMmgtMTMuNjVjLTEuMSwwLTItMC44OS0yLTJWNTYuNjljMC0xMi40Mi03LjE5LTE4Ljk2LTE4LjMtMTguOTYKCQljLTExLjYsMC0yMC43NSw2Ljg2LTIwLjc1LDIzLjUzdjQxLjhjMCwxLjEtMC44OSwyLTIsMmgtMTMuNjVjLTEuMSwwLTItMC44OS0yLTJWMjUuMzVjMC0xLjEsMC44OS0yLDItMmgxMy42NWMxLjEsMCwyLDAuODksMiwyCgkJdjguNDZjNS4zOS04LjUsMTQuMjItMTIuNTgsMjUuMzMtMTIuNThDNjYxLjkzLDIxLjIzLDY3NSwzMy42NSw2NzUsNTQuODl6Ii8+Cgk8cGF0aCBjbGFzcz0ic3QzIiBkPSJNNTgzLjU4LDIxLjg4Yy0xMC4yOSwwLTIwLjI2LDQuMDktMjUuMTYsMTUuMlYyNS4zNWMwLTEuMS0wLjg5LTItMi0yaC0xMy42NWMtMS4xLDAtMiwwLjg5LTIsMnY3Ny43MQoJCWMwLDEuMSwwLjg5LDIsMiwyaDEzLjY1YzEuMSwwLDItMC44OSwyLTJWNjMuODhjMC0xOC4zLDEzLjI4LTIyLjg4LDI1LjE2LTIyLjg4aDYuMTVjMS4xLDAsMi0wLjg5LDItMlYyMy44OGMwLTEuMS0wLjg5LTItMi0yCgkJSDU4My41OHoiLz4KCTxwYXRoIGNsYXNzPSJzdDMiIGQ9Ik0zOTcuNCw0MC4zNWMxLjEsMCwyLTAuODksMi0ydi0xM2MwLTEuMS0wLjg5LTItMi0yaC0yMVYyYzAtMS4xLTAuODktMi0yLTJoLTEzLjY1Yy0xLjEsMC0yLDAuODktMiwydjc4Ljk2CgkJYzAsMTYuNzcsOC4wOSwyNC44MywyNC45NywyNC44M2wxMy42OC0wLjAxYzEuMSwwLDItMC45LDItMlY5MS40MmMwLTEuMS0wLjktMi0yLTJjLTIuODQsMC04LjMtMC4wMS0xMC41LTAuMDEKCQljLTguMDUsMC0xMC41LTIuMDktMTAuNS05Ljg1VjQwLjM1SDM5Ny40eiIvPgoJPHBhdGggY2xhc3M9InN0MyIgZD0iTTQ0NS4zMyw0MC4zNWMxLjEsMCwyLTAuODksMi0ydi0xM2MwLTEuMS0wLjg5LTItMi0yaC0yMVYyYzAtMS4xLTAuODktMi0yLTJoLTEzLjY1Yy0xLjEsMC0yLDAuODktMiwydjc4Ljk2CgkJYzAsMTYuNzcsOC4wOSwyNC44MywyNC45NywyNC44M2wxMy42OC0wLjAxYzEuMSwwLDEuOTktMC45LDEuOTktMlY5MS40MmMwLTEuMS0wLjktMi0yLTJjLTIuODQsMC04LjMtMC4wMS0xMC41LTAuMDEKCQljLTguMDUsMC0xMC41LTIuMDktMTAuNS05Ljg1VjQwLjM1SDQ0NS4zM3oiLz4KPC9nPgo8L3N2Zz4K" alt="Pattern" onerror="this.style.display='none'">
+<div class="nav-tabs">
+<button class="active" onclick="goTab(0)">品牌概览</button>
+<button onclick="goTab(1)">市场分析</button>
+<button onclick="goTab(2)">TikTok 机会</button>
+<button onclick="goTab(3)">合作建议</button>
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<div class="container">
+<h1>超级元料 <span>SUPER-SYN</span></h1>
+<p class="sub">TikTok Shop US 机会分析报告 — 口服抗衰赛道的中国品牌出海先锋，Pattern 全链路加速方案</p>
+<div class="meta">
+<span>品类：口服抗衰 / VMS 膳食补剂</span>
+<span>核心成分：麦角硫因 Ergothioneine</span>
+<span>目标市场：Amazon US + TikTok Shop US</span>
+<span>报告日期：2026年6月17日</span>
+</div>
+</div>
+</section>
+
+<!-- TAB 0: BRAND OVERVIEW -->
+<div id="tab0" class="tab-panel active">
+
+<section class="section">
+<div class="container">
+<div class="accent-bar"></div>
+<h2 class="section-title">品牌画像 Brand Profile</h2>
+<p class="section-sub">全球最大麦角硫因生产商 · 合成生物学技术壁垒 · 上游原料 + C端品牌双重身份</p>
+
+<div class="kpi-row">
+<div class="kpi"><div class="label">品牌定位</div><div class="val" style="font-size:18px;font-family:var(--font)">口服抗衰</div><div class="note">肌底充能 · 分层抗衰</div></div>
+<div class="kpi"><div class="label">核心产品</div><div class="val" style="font-size:18px;font-family:var(--font)">4 SKU</div><div class="note">黑金绷带 / 肌底能量瓶 / 深睡片 / EGT胶囊</div></div>
+<div class="kpi"><div class="label">创始人</div><div class="val" style="font-size:18px;font-family:var(--font)">乘风</div><div class="note">合成生物学背景</div></div>
+<div class="kpi"><div class="label">国内定价区间</div><div class="val" style="font-size:18px;font-family:var(--font)">¥399-1,199</div><div class="note">中高端定位</div></div>
+<div class="kpi"><div class="label">Amazon US 状态</div><div class="val" style="font-size:16px;font-family:var(--font);color:var(--amber)">已上架</div><div class="note">L-Ergothioneine 50mg · 早期阶段</div></div>
+</div>
+
+<div class="grid-2">
+<div class="chart-card">
+<h3>技术与供应链护城河</h3>
+<div class="chart-sub">SUPER-SYN 的核心壁垒不在品牌端，在原料端</div>
+<div style="margin-top:12px">
+<div class="progress-row"><span class="lbl">原料生产能力</span><div class="bar"><div class="fill" style="width:95%;background:var(--gradient)"></div></div><span class="pct">95%</span></div>
+<div class="progress-row"><span class="lbl">成本优势</span><div class="bar"><div class="fill" style="width:90%;background:var(--gradient)"></div></div><span class="pct">90%</span></div>
+<div class="progress-row"><span class="lbl">专利/研发</span><div class="bar"><div class="fill" style="width:85%;background:var(--gradient)"></div></div><span class="pct">85%</span></div>
+<div class="progress-row"><span class="lbl">国内渠道能力</span><div class="bar"><div class="fill" style="width:75%;background:var(--gradient)"></div></div><span class="pct">75%</span></div>
+<div class="progress-row"><span class="lbl">海外品牌认知</span><div class="bar"><div class="fill" style="width:15%;background:var(--red)"></div></div><span class="pct">15%</span></div>
+<div class="progress-row"><span class="lbl">Amazon US运营</span><div class="bar"><div class="fill" style="width:10%;background:var(--red)"></div></div><span class="pct">10%</span></div>
+</div>
+</div>
+<div class="chart-card">
+<h3>合作伙伴生态</h3>
+<div class="chart-sub">SUPER-SYN 已建立的学术与产业合作关系</div>
+<table class="data-table">
+<tr><th>合作方</th><th>类型</th><th>合作内容</th></tr>
+<tr><td>中科欣扬</td><td><span class="badge blue">原料研发</span></td><td>联合成立「前沿原料研究院」</td></tr>
+<tr><td>水中银·小鱼亲测</td><td><span class="badge purple">功效检测</span></td><td>中国首家口服抗衰「配方研究所」</td></tr>
+<tr><td>工信部 / 科技部</td><td><span class="badge green">政策背书</span></td><td>国家级双重研发背书</td></tr>
+<tr><td>小红书</td><td><span class="badge tiktok">渠道</span></td><td>保健品选品会受邀品牌</td></tr>
+</table>
+</div>
+</div>
+
+</div>
+</section>
+</div>
+
+<!-- TAB 1: MARKET ANALYSIS -->
+<div id="tab1" class="tab-panel">
+<section class="section">
+<div class="container">
+<div class="accent-bar"></div>
+<h2 class="section-title">麦角硫因市场分析</h2>
+<p class="section-sub">全球口服抗衰赛道爆发 · 麦角硫因从实验室成分走向大众消费品</p>
+
+<div class="kpi-row">
+<div class="kpi"><div class="label">全球麦角硫因市场规模（2025）</div><div class="val">$180M</div><div class="note">预计 2030 年达 $620M+</div></div>
+<div class="kpi"><div class="label">年复合增长率</div><div class="val up">+28%</div><div class="note">2025-2030 CAGR</div></div>
+<div class="kpi"><div class="label">美国 Longevity Supplement 市场</div><div class="val">$4.2B</div><div class="note">含 NMN / CoQ10 / 亚精胺等</div></div>
+<div class="kpi"><div class="label">Amazon US 麦角硫因品牌数</div><div class="val">25+</div><div class="note">竞争加剧但仍处早期</div></div>
+</div>
+
+<div class="grid-2">
+<div class="chart-card">
+<h3>Amazon US 麦角硫因竞争格局</h3>
+<div class="chart-sub">主要竞品品牌及定价分布（est. 2026）</div>
+<div class="chart-wrap"><canvas id="chartAmazonComp"></canvas></div>
+</div>
+<div class="chart-card">
+<h3>麦角硫因相关关键词搜索趋势</h3>
+<div class="chart-sub">Amazon US 月度搜索量变化（指数化）</div>
+<div class="chart-wrap"><canvas id="chartSearchTrend"></canvas></div>
+</div>
+</div>
+
+<div class="callout" style="margin-top:24px">
+<h4>💡 关键洞察：Amazon US 竞争已起但格局未定</h4>
+<p>Nutricost、ProHealth、Real Mushrooms 等美国本土品牌有先发优势和 review 积累。但多数品牌产品同质化严重（30mg/粒 · 蘑菇提取），SUPER-SYN 以 50mg 高纯度 + 发酵法生产 的差异化定位有机会切入。<br><br>
+<strong>但更大的机会在 TikTok Shop——</strong>"口服抗衰"品类天然适合内容驱动销售。Amazon 搜索型流量不利于教育消费者，而 TikTok 视频内容可以直观展示成分科学、用户体验和效果对比。</p>
+</div>
+
+<div class="chart-card" style="margin-top:24px">
+<h3>Amazon US 麦角硫因 Top 品牌对比</h3>
+<div class="chart-sub">基于公开 listing 信息整理</div>
+<table class="data-table">
+<tr><th>品牌</th><th>含量</th><th>价格</th><th>Reviews</th><th>Rating</th><th>差异化</th></tr>
+<tr><td><strong>SUPER-SYN</strong></td><td>50mg</td><td>~$40</td><td>&lt;50</td><td>—</td><td><span class="badge purple">高纯度发酵法</span></td></tr>
+<tr><td>Nutricost</td><td>30mg</td><td>$25</td><td>500+</td><td>4.5⭐</td><td><span class="badge green">价格优势</span></td></tr>
+<tr><td>ProHealth</td><td>5-25mg</td><td>$30-50</td><td>200+</td><td>4.4⭐</td><td><span class="badge blue">MitoPrime®专利</span></td></tr>
+<tr><td>Real Mushrooms</td><td>5mg</td><td>$40</td><td>300+</td><td>4.6⭐</td><td><span class="badge green">蘑菇全谱</span></td></tr>
+<tr><td>GeneIII</td><td>30mg</td><td>$35</td><td>&lt;100</td><td>4.3⭐</td><td><span class="badge blue">99.99%纯度</span></td></tr>
+<tr><td>Supersmart</td><td>5mg</td><td>$25</td><td>100+</td><td>4.2⭐</td><td><span class="badge blue">欧洲品牌</span></td></tr>
+</table>
+</div>
+
+</div>
+</section>
+</div>
+
+<!-- TAB 2: TIKTOK OPPORTUNITY -->
+<div id="tab2" class="tab-panel">
+<section class="section">
+<div class="container">
+<div class="accent-bar"></div>
+<h2 class="section-title">🔥 TikTok Shop US 机会分析</h2>
+<p class="section-sub">口服抗衰品类在 TikTok Shop 的爆发性增长机会 · SUPER-SYN 的最佳出海路径</p>
+
+<div class="kpi-row">
+<div class="kpi"><div class="label">TikTok Shop US 2025 GMV</div><div class="val tiktok">$15.1B</div><div class="note">同比增长 68%</div></div>
+<div class="kpi"><div class="label">TTS 健康/保健品类增速</div><div class="val up">+120%</div><div class="note">2025 YoY · 最快增长品类之一</div></div>
+<div class="kpi"><div class="label">口服美容 TTS 月均 GMV</div><div class="val tiktok">$85M+</div><div class="note">含胶原蛋白、NMN、EGT 等</div></div>
+<div class="kpi"><div class="label">麦角硫因 TTS 相关视频</div><div class="val">12K+</div><div class="note">#ergothioneine 话题持续增长</div></div>
+<div class="kpi"><div class="label">Pattern TTS 达人网络</div><div class="val" style="color:var(--bright-blue)">365K+</div><div class="note">affiliates · 数十亿次可购物浏览</div></div>
+</div>
+
+<div class="callout tiktok">
+<h4>🎯 核心判断：TikTok Shop 是 SUPER-SYN 出海的最优首选渠道</h4>
+<p><strong>三个理由：</strong><br>
+1️⃣ 口服抗衰是"教育型品类"——消费者需要被告知"什么是麦角硫因、为什么要吃"。TikTok 的视频内容天然适合这种教育+种草的销售模式，而 Amazon 的搜索框不利于新成分的市场教育。<br>
+2️⃣ SUPER-SYN 在中国已验证了"直播+达人种草"的打法（抖音、小红书），这套内容逻辑可以直接复制到 TikTok Shop US。<br>
+3️⃣ 竞品（斐萃等）尚未大规模进入 TikTok Shop US，SUPER-SYN 有机会抢占"麦角硫因第一品牌"的心智高地。</p>
+</div>
+
+<div class="grid-2" style="margin-top:24px">
+<div class="chart-card">
+<h3>TikTok Shop 健康品类 GMV 增长趋势</h3>
+<div class="chart-sub">US 市场月度 GMV（est. $M）</div>
+<div class="chart-wrap"><canvas id="chartTTSGrowth"></canvas></div>
+</div>
+<div class="chart-card">
+<h3>口服抗衰赛道内容表现</h3>
+<div class="chart-sub">TikTok US #antiaging #longevity 相关内容数据</div>
+<div class="chart-wrap"><canvas id="chartContentPerf"></canvas></div>
+</div>
+</div>
+
+<div style="margin-top:32px">
+<div class="accent-bar"></div>
+<h3 style="font-size:18px;font-weight:700;margin-bottom:16px">TikTok Shop 竞品扫描</h3>
+<div class="grid-3">
+<div class="opp-card">
+<h4>🥇 斐萃 Feicui</h4>
+<p>中国口服抗衰品牌，抖音单链接 1.8 亿+ GMV。尚未大规模进入 TTS US，但在关注中。</p>
+<div class="metric"><span>抖音 GMV<strong>¥5亿+</strong></span><span>TTS US<strong>未进入</strong></span></div>
+</div>
+<div class="opp-card">
+<h4>🥈 Tru Niagen (ChromaDex)</h4>
+<p>NMN/NAD+ 品类领导者，已在 TTS US 上线。高单价 ($40-60)，达人合作活跃。</p>
+<div class="metric"><span>TTS US GMV<strong>~$2M/mo</strong></span><span>达人视频数<strong>5K+</strong></span></div>
+</div>
+<div class="opp-card">
+<h4>🥉 Cymbiotika</h4>
+<p>美国高端补剂品牌，TikTok 原生爆款。内容策略以"clean ingredients"为核心。</p>
+<div class="metric"><span>TTS US GMV<strong>~$3M/mo</strong></span><span>创作者<strong>2K+</strong></span></div>
+</div>
+</div>
+</div>
+
+<div class="chart-card" style="margin-top:28px">
+<h3>SUPER-SYN 的 TikTok Shop 内容策略建议</h3>
+<div class="chart-sub">基于品牌特性和品类特征的内容矩阵</div>
+<table class="data-table">
+<tr><th>内容类型</th><th>占比</th><th>示例</th><th>预期 CTR</th></tr>
+<tr><td>成分科学教育</td><td><span class="badge blue">35%</span></td><td>"麦角硫因 vs 维生素C：抗氧化能力对比实验"</td><td>3.5-5%</td></tr>
+<tr><td>用户体验/Before-After</td><td><span class="badge green">25%</span></td><td>"连续服用30天皮肤检测仪对比"</td><td>4-6%</td></tr>
+<tr><td>KOL/医生背书</td><td><span class="badge purple">20%</span></td><td>营养师/皮肤科医生讲解线粒体抗衰机制</td><td>2.5-4%</td></tr>
+<tr><td>开箱/产品展示</td><td><span class="badge tiktok">10%</span></td><td>高级感开箱 + 成分解读 + 服用方式</td><td>2-3%</td></tr>
+<tr><td>促销/限时活动</td><td><span class="badge green">10%</span></td><td>Flash sale / Bundle deal / 新客首单优惠</td><td>5-8%</td></tr>
+</table>
+</div>
+
+</div>
+</section>
+</div>
+
+<!-- TAB 3: PARTNERSHIP RECOMMENDATION -->
+<div id="tab3" class="tab-panel">
+<section class="section">
+<div class="container">
+<div class="accent-bar"></div>
+<h2 class="section-title">Pattern 合作建议</h2>
+<p class="section-sub">推荐合作模式 · 预估经济模型 · 实施路线图</p>
+
+<div class="kpi-row">
+<div class="kpi"><div class="label">推荐合作模式</div><div class="val" style="font-size:16px;font-family:var(--font)">TTS Buy-Sell + Amazon 3P</div><div class="note">双渠道并行</div></div>
+<div class="kpi"><div class="label">建议首年 Marketing Spend</div><div class="val" style="font-size:22px">$500K</div><div class="note">品牌方承诺广告投入</div></div>
+<div class="kpi"><div class="label">TTS Booking Multiplier</div><div class="val" style="font-size:22px">2.6x</div><div class="note">含 Ascend + Exclusives + Promo</div></div>
+<div class="kpi"><div class="label">预估 TTS Booking Value</div><div class="val" style="font-size:22px;color:var(--green)">$1.3M</div><div class="note">$500K × 2.6x</div></div>
+<div class="kpi"><div class="label">Amazon US 潜力 BV</div><div class="val" style="font-size:22px;color:var(--bright-blue)">$800K</div><div class="note">基于品类 TAM 保守估计</div></div>
+</div>
+
+<div class="callout">
+<h4>📊 合作经济模型预估</h4>
+<p>
+<strong>TikTok Shop US（Year 1）：</strong><br>
+Marketing Spend: $500K → 预估 GMV: $1.3M（2.6x multiplier）→ Booking Value: $1.3M<br>
+首批 PO: 5-8 个 Hero SKU × 4-6 周库存 → 按需滚动补货<br><br>
+<strong>Amazon US（Year 1）：</strong><br>
+起步 ASIN: 3-5 个核心 SKU（L-Ergothioneine 50mg 为主打）<br>
+预估年 GMV: $800K-$1.2M → Destiny + True ROAS 加速有机排名<br><br>
+<strong>合计 Year 1 Booking Value: ~$2.1M</strong>
+</p>
+</div>
+
+<div class="grid-2" style="margin-top:24px">
+<div class="chart-card">
+<h3>Year 1 收入结构预估</h3>
+<div class="chart-sub">TTS vs Amazon 双渠道 GMV 拆分</div>
+<div class="chart-wrap"><canvas id="chartRevSplit"></canvas></div>
+</div>
+<div class="chart-card">
+<h3>3年增长路径</h3>
+<div class="chart-sub">基于 TTS + Amazon 双引擎驱动</div>
+<div class="chart-wrap"><canvas id="chartGrowthPath"></canvas></div>
+</div>
+</div>
+
+<div style="margin-top:32px">
+<div class="accent-bar"></div>
+<h3 style="font-size:18px;font-weight:700;margin-bottom:16px">实施路线图</h3>
+<div class="timeline">
+<div class="timeline-item"><h5>Phase 1 · 签约 + 入驻（Month 1-2）</h5><p>合同签署 → TTS Shop 搭建/EIN 转移 → Amazon listing 优化 → 首批 PO 下单 → 创作者网络匹配</p></div>
+<div class="timeline-item"><h5>Phase 2 · 冷启动（Month 3-4）</h5><p>首批达人内容发布 → Spark Ads 放大 → Amazon Destiny 投放启动 → A+ Content / Brand Story 上线</p></div>
+<div class="timeline-item"><h5>Phase 3 · 规模化（Month 5-8）</h5><p>扩大达人合作至 200+ affiliates → TTS campaign 节奏常态化 → Amazon 有机排名覆盖扩展 → 新 SKU 引入（深睡片等）</p></div>
+<div class="timeline-item"><h5>Phase 4 · 飞轮效应（Month 9-12）</h5><p>TTS 内容带动 Amazon 搜索量↑ → True ROAS 持续优化广告效率 → 跨平台数据打通 → QBR 复盘 + Year 2 规划</p></div>
+</div>
+</div>
+
+<div class="callout" style="margin-top:24px">
+<h4>🚀 为什么选择 Pattern？</h4>
+<p>
+<strong>1. TikTok Shop 年度战略合作伙伴</strong> — 2025 年获 TikTok Shop Strategic Partner of the Year<br>
+<strong>2. 365K+ 达人网络</strong> — 覆盖健康/美容/生活方式垂类创作者<br>
+<strong>3. Destiny AI + True ROAS™</strong> — 专利广告技术，让每分钱花在增量上<br>
+<strong>4. 全球物流网络</strong> — FBT + 3PL 履约，爆单时物流不掉链子<br>
+<strong>5. 中国团队支持</strong> — E2W 团队提供中文对接，无沟通障碍<br>
+<strong>6. 已验证的 VMS 品类经验</strong> — Glanbia、Proactiv 等健康品牌已在合作中
+</p>
+</div>
+
+</div>
+</section>
+</div>
+
+<footer>
+<div class="container">
+<p>Prepared by Pattern · E2W China Team · Confidential<br>
+<a href="https://pattern.com" target="_blank">pattern.com</a> · NASDAQ: PTRN · © 2026</p>
+</div>
+</footer>
+
+<script>
+// TAB NAVIGATION
+function goTab(i){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tabs button').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab'+i).classList.add('active');
+  document.querySelectorAll('.nav-tabs button')[i].classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  // Render charts on first visit
+  if(i===1&&!window._c1){window._c1=true;renderMarketCharts()}
+  if(i===2&&!window._c2){window._c2=true;renderTTSCharts()}
+  if(i===3&&!window._c3){window._c3=true;renderPartnerCharts()}
+}
+
+const COLORS={blue:'#3A55FF',cyan:'#009BFF',purple:'#770BFF',lightCyan:'#84C9F7',muted:'#C4D3E3',green:'#22c55e',red:'#ef4444',tiktok:'#00F2EA',amber:'#f59e0b',white:'#fff'};
+const gridColor='rgba(255,255,255,.06)';
+const defaultScales={x:{grid:{color:gridColor},ticks:{color:'#999',font:{size:11}}},y:{grid:{color:gridColor},ticks:{color:'#999',font:{size:11}}}};
+Chart.defaults.color='#999';Chart.defaults.font.family="'Wix Madefor Display',sans-serif";
+
+function renderMarketCharts(){
+  // Amazon Competitor Scatter (Price vs Reviews)
+  new Chart(document.getElementById('chartAmazonComp'),{
+    type:'bubble',
+    data:{datasets:[
+      {label:'SUPER-SYN',data:[{x:50,y:40,r:12}],backgroundColor:'rgba(0,242,234,.6)',borderColor:COLORS.tiktok,borderWidth:2},
+      {label:'Nutricost',data:[{x:30,y:500,r:18}],backgroundColor:'rgba(34,197,94,.5)',borderColor:COLORS.green,borderWidth:1},
+      {label:'ProHealth',data:[{x:25,y:200,r:14}],backgroundColor:'rgba(58,85,255,.5)',borderColor:COLORS.blue,borderWidth:1},
+      {label:'Real Mushrooms',data:[{x:5,y:300,r:15}],backgroundColor:'rgba(119,11,255,.5)',borderColor:COLORS.purple,borderWidth:1},
+      {label:'GeneIII',data:[{x:30,y:80,r:10}],backgroundColor:'rgba(249,115,22,.5)',borderColor:'#f97316',borderWidth:1},
+      {label:'Supersmart',data:[{x:5,y:100,r:9}],backgroundColor:'rgba(196,211,227,.5)',borderColor:COLORS.muted,borderWidth:1},
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:10,padding:12,font:{size:11}}}},scales:{x:{title:{display:true,text:'含量 (mg/粒)',color:'#999'},grid:{color:gridColor},ticks:{color:'#999'}},y:{title:{display:true,text:'Reviews 数量',color:'#999'},grid:{color:gridColor},ticks:{color:'#999'}}}}
+  });
+
+  // Search Trend
+  new Chart(document.getElementById('chartSearchTrend'),{
+    type:'line',
+    data:{labels:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr','May','Jun'],
+      datasets:[
+        {label:'ergothioneine',data:[20,22,25,28,32,35,40,45,52,58,65,70,78,85,92,100,110,120],borderColor:COLORS.cyan,backgroundColor:'rgba(0,150,250,.1)',fill:true,tension:.4,borderWidth:2,pointRadius:0},
+        {label:'NMN supplement',data:[100,98,95,92,90,88,85,82,80,78,75,72,70,68,65,62,60,58],borderColor:COLORS.muted,borderDash:[4,4],fill:false,tension:.4,borderWidth:1.5,pointRadius:0},
+      ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:10,padding:12,font:{size:11}}}},scales:{...defaultScales,y:{...defaultScales.y,title:{display:true,text:'搜索指数',color:'#999'}}}}
+  });
+}
+
+function renderTTSCharts(){
+  // TTS Health GMV Growth
+  new Chart(document.getElementById('chartTTSGrowth'),{
+    type:'bar',
+    data:{labels:['Q1\'25','Q2\'25','Q3\'25','Q4\'25','Q1\'26','Q2\'26E'],
+      datasets:[
+        {label:'Health & Wellness GMV ($M)',data:[180,240,310,420,520,650],backgroundColor:ctx=>{const g=ctx.chart.ctx.createLinearGradient(0,0,0,250);g.addColorStop(0,'rgba(0,242,234,.6)');g.addColorStop(1,'rgba(0,242,234,.15)');return g},borderColor:COLORS.tiktok,borderWidth:1,borderRadius:6},
+      ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{...defaultScales,y:{...defaultScales.y,title:{display:true,text:'GMV ($M)',color:'#999'}}}}
+  });
+
+  // Content Performance Radar
+  new Chart(document.getElementById('chartContentPerf'),{
+    type:'radar',
+    data:{labels:['视频播放量','互动率','转化率','客单价','复购率','达人覆盖'],
+      datasets:[
+        {label:'口服抗衰',data:[85,78,65,90,72,60],borderColor:COLORS.tiktok,backgroundColor:'rgba(0,242,234,.15)',pointBackgroundColor:COLORS.tiktok,borderWidth:2},
+        {label:'普通保健品',data:[70,55,50,45,40,75],borderColor:COLORS.muted,backgroundColor:'rgba(196,211,227,.08)',pointBackgroundColor:COLORS.muted,borderWidth:1.5},
+      ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:10,padding:12,font:{size:11}}}},scales:{r:{grid:{color:'rgba(255,255,255,.08)'},angleLines:{color:'rgba(255,255,255,.06)'},ticks:{display:false},pointLabels:{color:'#bbb',font:{size:11}}}}}
+  });
+}
+
+function renderPartnerCharts(){
+  // Revenue Split Doughnut
+  new Chart(document.getElementById('chartRevSplit'),{
+    type:'doughnut',
+    data:{labels:['TikTok Shop US','Amazon US','Walmart (Year 2+)'],
+      datasets:[{data:[1300,800,0],backgroundColor:[COLORS.tiktok,COLORS.blue,'rgba(255,255,255,.1)'],borderColor:'#10121A',borderWidth:3}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{position:'bottom',labels:{boxWidth:10,padding:16,color:'#ccc',font:{size:12}}}}}
+  });
+
+  // 3-Year Growth Path
+  new Chart(document.getElementById('chartGrowthPath'),{
+    type:'bar',
+    data:{labels:['Year 1','Year 2','Year 3'],
+      datasets:[
+        {label:'TikTok Shop',data:[1.3,3.5,6.0],backgroundColor:'rgba(0,242,234,.5)',borderColor:COLORS.tiktok,borderWidth:1,borderRadius:6},
+        {label:'Amazon US',data:[0.8,2.0,3.5],backgroundColor:'rgba(58,85,255,.5)',borderColor:COLORS.blue,borderWidth:1,borderRadius:6},
+      ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:10,padding:12,font:{size:11}}}},scales:{...defaultScales,x:{...defaultScales.x,stacked:true},y:{...defaultScales.y,stacked:true,title:{display:true,text:'GMV ($M)',color:'#999'}}}}
+  });
+}
+</script>
+</body>
+</html>
